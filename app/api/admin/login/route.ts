@@ -13,16 +13,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Email and password are required" }, { status: 400 })
     }
 
-    // For the default admin user, create if doesn't exist
-    if (email === "care@wisdomdigitaltech.com" && password === "1a2B3c$d") {
-      try {
-        await createAdminUser(email, password)
-        console.log("[v0] Default admin user created/updated")
-      } catch (error) {
-        console.log("[v0] Admin user might already exist")
-      }
-    }
-
     const isAuthenticated = await authenticateAdmin(email, password)
     console.log("[v0] Authentication result:", isAuthenticated)
 
